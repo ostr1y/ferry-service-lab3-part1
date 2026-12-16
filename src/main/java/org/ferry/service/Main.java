@@ -13,8 +13,8 @@ import org.ferry.service.model.FerryTicket;
 import org.ferry.service.model.PassengerTicket;
 import org.ferry.service.model.PromoCode;
 import org.ferry.service.model.VehicleTicket;
-import org.ferry.service.service.EmailNotification;
-import org.ferry.service.service.SmsNotification;
+import org.ferry.service.service.impl.EmailNotification;
+import org.ferry.service.service.impl.SmsNotification;
 
 import java.time.LocalDate;
 import java.util.List;

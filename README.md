@@ -10,7 +10,11 @@ src/main/java/org/ferry/service/
 ├── billing/    FerryTerminal
 ├── exception/  7 классов исключений
 ├── model/      FerryTicket, PassengerTicket, VehicleTicket, CarPlace, PromoCode
-└── service/    NotificationService, EmailNotification, SmsNotification
+└── service/
+    ├── NotificationService.java
+    └── impl/
+        ├── EmailNotification.java
+        └── SmsNotification.java
 ```
 
 ## Сборка и запуск (JDK 17+, Maven)

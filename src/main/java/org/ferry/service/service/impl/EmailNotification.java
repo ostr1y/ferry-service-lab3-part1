@@ -1,4 +1,6 @@
-package org.ferry.service.service;
+package org.ferry.service.service.impl;
+
+import org.ferry.service.service.NotificationService;
 
 public class EmailNotification implements NotificationService {
     @Override
