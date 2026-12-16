@@ -14,6 +14,7 @@ import org.ferry.service.model.PassengerTicket;
 import org.ferry.service.model.PromoCode;
 import org.ferry.service.model.VehicleTicket;
 import org.ferry.service.service.EmailNotification;
+import org.ferry.service.service.SmsNotification;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -21,6 +22,7 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         FerryTerminal terminal = new FerryTerminal(new EmailNotification());
+        FerryTerminal smsTerminal = new FerryTerminal(new SmsNotification());
         LocalDate today = LocalDate.now();
         PromoCode weekend = new PromoCode("WEEKEND", 10, today.plusDays(7));
         PromoCode loyalty = new PromoCode("LOYALTY", 5, today.plusDays(14));
@@ -36,7 +38,7 @@ public class Main {
 
         try {
             terminal.registerTicket("anna@example.com", passenger);
-            terminal.registerTicket("ivan@example.com", vehicle);
+            smsTerminal.registerTicket("ivan@example.com", vehicle);
             terminal.registerTicket("oleg@example.com", lowBalance);
 
             System.out.println("1. Оплата зарегистрированного билета");
@@ -55,6 +57,7 @@ public class Main {
             } catch (InvalidTicketException exception) {
                 printError(exception);
             }
+
             try {
                 new PassengerTicket("   ", "Маршрут 1", 100.0, 500.0);
             } catch (InvalidTicketException exception) {
@@ -90,12 +93,12 @@ public class Main {
             }
 
             System.out.println("\n8. Оплата транспортного билета");
-            terminal.processPaymentByEmail("ivan@example.com");
+            smsTerminal.processPaymentByEmail("ivan@example.com", "+79000000000");
 
             System.out.println("\n9. Просроченный промокод");
             vehicle.addPromo(new PromoCode("OLD", 20, today.minusDays(1)));
             try {
-                terminal.processPaymentByEmail("ivan@example.com");
+                smsTerminal.processPaymentByEmail("ivan@example.com", "+79000000000");
             } catch (PromoCodeExpiredException exception) {
                 printError(exception);
             }
